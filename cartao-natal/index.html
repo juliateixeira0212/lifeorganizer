@@ -84,10 +84,10 @@ dt{font-size:13px;color:#8a4a50}dd{margin:0;font-weight:600}
     <section class="pane" id="p2" aria-hidden="true"></section>
     <section class="pane" id="p3" inert>
       <svg id="rome" viewBox="0 0 2400 400" role="img" aria-label="Roma ao amanhecer, com o Coliseu usando um gorro de Papai Noel"></svg>
-      <div class="copy"><h2 id="roma" tabindex="-1">Você vai para Roma!</h2><p id="msg"></p>
+      <div class="copy"><h2 id="roma" tabindex="-1">A passagem é por minha conta!</h2><p id="msg"></p>
         <div id="ticket"><div><div class="route"><span>Casa</span><svg viewBox="0 0 100 22" preserveAspectRatio="xMidYMid meet" aria-label="para"><path d="M0 11H78" stroke="#c8202f" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><path d="M78 3L98 11 78 19 83 11Z" fill="#c8202f"/></svg><span>Roma</span></div>
-          <dl><div><dt>Passageira</dt><dd id="pax"></dd></div><div><dt>Na mala</dt><dd>Espaço para o gelato</dd></div></dl></div>
-          <div class="stub"><svg width="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 25 14 38 15 28 24 31 37 20 30 9 37 12 24 2 15 15 14Z" fill="#ffd35c"/></svg><span>Vale uma passagem</span></div></div>
+          <dl><div><dt>Passageira</dt><dd id="pax"></dd></div><div><dt>Você paga</dt><dd>R$ 0,00</dd></div></dl></div>
+          <div class="stub"><svg width="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 25 14 38 15 28 24 31 37 20 30 9 37 12 24 2 15 15 14Z" fill="#ffd35c"/></svg><span>Presente de Natal</span></div></div>
       </div>
     </section>
   </div>
@@ -111,7 +111,7 @@ dt{font-size:13px;color:#8a4a50}dd{margin:0;font-weight:600}
 const CARTAO = {
   amiga: 'Shirlei',            // nome dela
   de: '',               // seu nome
-  mensagem: 'Este ano o seu presente não coube debaixo da árvore. Pode arrumar a mala, porque ele está te esperando na Itália. Feliz Natal!'
+  mensagem: 'Que você vai para Roma, você já sabia. O que você não sabia é que a passagem é o meu presente de Natal para você!'
 };
 // ============================
 const $=i=>document.getElementById(i), st=$('stage'), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
