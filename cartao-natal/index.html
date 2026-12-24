@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Presente de Natal</title>
-<meta name="claude:search" content="Cartão de Natal animado em português. A pessoa toca no presente debaixo da árvore, um avião sai da caixa, cruza o oceano à noite e chega a Roma ao amanhecer, onde aparecem a contagem regressiva para a viagem e duas amigas brindando com Aperol e pizza. Ilustrado, com neve e musiquinha de caixinha de música.">
+<meta name="claude:search" content="Cartão de Natal animado em português. A pessoa toca no presente debaixo da árvore, um avião sai da caixa, cruza o oceano à noite e chega a Roma ao amanhecer, onde aparecem a contagem regressiva para a viagem e quatro amigas brindando com Aperol e pizza. Ilustrado, com neve e musiquinha de caixinha de música.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -52,11 +52,11 @@ h1,h2{font:400 clamp(35px,6.2vw,56px)/1.05 "Berkshire Swash",Georgia,serif;margi
 @keyframes ride{from{transform:translate(200px,0)}to{transform:translate(2200px,0)}}
 #p3{overflow:hidden}
 #piazza{position:absolute;inset:auto 0 0;height:16.3%;background:#7d2f49}
-#duo{position:absolute;z-index:2;left:50%;bottom:58px;height:35%;aspect-ratio:400/330;transform:translateX(-50%);overflow:visible;opacity:0}
+#duo{position:absolute;z-index:2;left:50%;bottom:58px;width:min(97vw,max(54dvh,367px));aspect-ratio:510/330;transform:translateX(-50%);overflow:visible;opacity:0}
 @media(min-width:900px){#duo{left:67%}}
 .done #duo{opacity:1;animation:pop .9s 1.2s both cubic-bezier(.2,.9,.3,1.25)}
 @keyframes pop{from{opacity:0;transform:translate(-50%,60%)}}
-.arm{animation:clink 2.8s 2s infinite ease-in-out}.a1{transform-origin:150px 182px;--t:-7deg}.a2{transform-origin:250px 182px;--t:7deg}
+.arm{animation:clink 2.8s 2s infinite ease-in-out}.a1{transform-box:view-box;transform-origin:110px 236px;--t:-8deg}.a2{transform-box:view-box;transform-origin:162px 236px;--t:8deg}.a3{transform-box:view-box;transform-origin:348px 236px;--t:-8deg}.a4{transform-box:view-box;transform-origin:400px 236px;--t:8deg}
 @keyframes clink{0%,45%,100%{transform:rotate(var(--t))}60%,80%{transform:none}}
 #spark{animation:sp 2.8s 2s infinite both}@keyframes sp{0%,56%,88%,100%{opacity:0}62%,78%{opacity:1}}
 #p3 .copy{color:var(--wine);opacity:0}
@@ -99,7 +99,7 @@ h1,h2{font:400 clamp(35px,6.2vw,56px)/1.05 "Berkshire Swash",Georgia,serif;margi
     <section class="pane" id="p3" inert>
       <svg id="rome" viewBox="0 0 2400 400" role="img" aria-label="Roma ao amanhecer, com o Coliseu usando um gorro de Papai Noel"></svg>
       <div id="piazza"></div>
-      <svg id="duo" viewBox="0 0 400 330" role="img" aria-label="Duas amigas brindando com Aperol e comendo pizza"></svg>
+      <svg id="duo" viewBox="0 0 510 330" role="img" aria-label="Quatro amigas brindando com Aperol e comendo pizza"></svg>
       <div class="copy"><h2 id="roma" tabindex="-1">Roma, aí vamos nós!</h2><p id="msg"></p>
         <div id="ticket"><div><div class="route"><span>Casa</span><svg viewBox="0 0 100 22" preserveAspectRatio="xMidYMid meet" aria-label="para"><path d="M0 11H78" stroke="#c8202f" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><path d="M78 3L98 11 78 19 83 11Z" fill="#c8202f"/></svg><span>Roma</span></div>
           <div id="conta" role="timer" aria-label="Contagem regressiva para a viagem"><div><b></b><span></span></div><div><b></b><span></span></div><div><b></b><span></span></div><div><b></b><span></span></div></div></div>
@@ -192,35 +192,43 @@ $('p2').innerHTML=[[-15,52,150],[14,57,150],[46,47,250],[80,60,180],[104,64,130]
   $('rome').innerHTML=s;
 }
 
-// as duas bonequinhas
+// as quatro bonequinhas
 {
-  const glass=(x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 10V34M-11 36H11" stroke="#fff6e6" stroke-width="4" stroke-linecap="round"/><path d="M-17-30H17Q22 12 0 12T-17-30Z" fill="#fff6e6" opacity=".75"/><path d="M-17-18H17Q18 9 0 9T-17-18Z" fill="#ff6a1f"/><path d="M-10-15h9v9h-9ZM2-9h8v8H2Z" fill="#ffb27a"/><circle cx="13" cy="-28" r="10" fill="#ff9a2e"/><circle cx="13" cy="-28" r="6.5" fill="#ffd08a"/><path d="M-4-6-10-44" stroke="#c8202f" stroke-width="3" stroke-linecap="round"/></g>`;
+  const glass=(x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(.86)"><path d="M0 10V34M-11 36H11" stroke="#fff6e6" stroke-width="4" stroke-linecap="round"/><path d="M-17-30H17Q22 12 0 12T-17-30Z" fill="#fff6e6" opacity=".75"/><path d="M-17-18H17Q18 9 0 9T-17-18Z" fill="#ff6a1f"/><path d="M-10-15h9v9h-9ZM2-9h8v8H2Z" fill="#ffb27a"/><circle cx="13" cy="-28" r="10" fill="#ff9a2e"/><circle cx="13" cy="-28" r="6.5" fill="#ffd08a"/><path d="M-4-6-10-44" stroke="#c8202f" stroke-width="3" stroke-linecap="round"/></g>`;
   const slice=(x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-19-16H19L0 30Z" fill="#ffd35c"/><path d="M-20-17Q0-27 20-17" stroke="#c97b3a" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="-6" cy="-5" r="5" fill="#c8202f"/><circle cx="7" cy="-3" r="4.5" fill="#c8202f"/><circle cx="0" cy="10" r="4" fill="#c8202f"/></g>`;
   const face=(x,blush,lip)=>`<path d="M${x-21} 97q7-9 14 0M${x+7} 97q7-9 14 0" stroke="#2a1220" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M${x-22} 85q7-5 14-1M${x+8} 84q7-4 14 1" stroke="#2a1220" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="${x-25}" cy="108" r="6.5" fill="${blush}"/><circle cx="${x+25}" cy="108" r="6.5" fill="${blush}"/><path d="M${x-13} 110H${x+13}Q${x+10} 126 ${x} 126T${x-13} 110Z" fill="${lip}"/><path d="M${x-10} 110H${x+10}V114H${x-10}Z" fill="#fff"/>`;
-  const S='#91583a',J='#ecb893';
-  // cachos e cachecol xadrez
-  const curls=[[78,70],[70,90],[66,112],[160,70],[168,90],[171,112],[84,56],[152,56]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="17" fill="#2b1613"/>`).join('')+[[64,132],[76,146],[60,150],[174,132],[162,146],[178,150]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="14" fill="#a8622f"/><path d="M${x-7} ${y+2}q6-10 13-2" stroke="#d08a4c" stroke-width="3" fill="none"/>`).join('');
-  let s=curls+`<path d="M58 280Q58 172 94 160H142Q180 172 180 280Z" fill="#241a2b"/><path d="M106 120H130V160Q118 170 106 160Z" fill="#7a4529"/>
-  <path d="M100 152H136V168H100Z" fill="#241a2b"/>
-  <path d="M80 92Q80 50 118 50T156 92Q156 136 118 136T80 92Z" fill="${S}"/><path d="M76 92Q72 40 118 38T160 92Q150 62 118 60 86 62 76 92Z" fill="#2b1613"/>${face(118,'#b5603f','#a3192c')}
-  <circle cx="79" cy="112" r="4" fill="#fff6e6"/><circle cx="157" cy="112" r="4" fill="#fff6e6"/>`;
-  const scarf=(d,id)=>`<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="#b3263a"/><g clip-path="url(#${id})"><path d="M60 176H180M60 216H180M60 256H180" stroke="#2c2440" stroke-width="13"/><path d="M60 192H180M60 232H180" stroke="#fff0d8" stroke-width="6"/><path d="M60 201H180M60 241H180" stroke="#f0b23c" stroke-width="2.5"/><path d="M96 140V290M142 140V290" stroke="#fff0d8" stroke-width="4" opacity=".6"/></g>`;
-  s+=scarf('M84 154Q100 148 108 162L112 280H82Z','k1')+scarf('M152 154Q136 148 128 162L124 280H154Z','k2');
-  s+=`<path d="M70 184 50 226" stroke="#241a2b" stroke-width="27" stroke-linecap="round"/><path d="M48 232 42 196" stroke="${S}" stroke-width="16" stroke-linecap="round"/>${slice(40,168,-14)}<circle cx="42" cy="188" r="10" fill="${S}"/>`;
-  // cabelo longo e casaco marrom
-  s+=`<path d="M236 92Q234 40 282 38T328 92Q330 130 340 158 346 190 328 204 320 212 306 206H258Q240 214 232 200 222 184 230 156 238 130 236 92Z" fill="#21141b"/><path d="M270 120H294V162H270Z" fill="#d79c78"/>
-  <path d="M220 280Q216 176 258 160L282 176 306 160Q346 176 342 280Z" fill="#4e2e2a"/><path d="M266 162H298L282 196Z" fill="#fff6e6"/><path d="M256 156Q238 170 248 196L282 206 316 196Q326 170 308 156L282 192Z" fill="#66403a"/><path d="M282 206V280" stroke="#35201f" stroke-width="3"/><circle cx="291" cy="226" r="5" fill="#f4e6cf"/><circle cx="291" cy="252" r="5" fill="#f4e6cf"/>
-  <path d="M244 92Q244 50 282 50T320 92Q320 136 282 136T244 92Z" fill="${J}"/><path d="M240 104Q236 40 282 40T324 104Q318 74 286 54 256 70 240 104Z" fill="#21141b"/>
-  <path d="M240 104Q244 150 232 178 250 190 254 164 254 140 246 112ZM324 104Q320 150 332 178 314 190 310 164 310 140 318 112Z" fill="#32202a"/>${face(282,'#f08f7e','#c23a4a')}
-  <path d="M250 56Q282 40 314 56" stroke="#5a2e1c" stroke-width="4" fill="none"/><path d="M252 48H278V58Q274 68 264 68T252 58ZM286 48H312V58Q310 68 300 68T286 58Z" fill="#8c4a2a" stroke="#2a1220" stroke-width="3"/>
-  <path d="M330 188 350 228 356 206" stroke="#5b3732" stroke-width="31" stroke-linecap="round" stroke-linejoin="round" fill="none"/>${slice(360,164,14)}<circle cx="358" cy="184" r="10" fill="${J}"/>`;
-  // braços do brinde
-  s+=`<g class="arm a1"><path d="M160 184 170 206" stroke="#241a2b" stroke-width="27" stroke-linecap="round"/><path d="M171 212 179 170" stroke="${S}" stroke-width="16" stroke-linecap="round"/>${glass(182,142,8)}<circle cx="180" cy="162" r="10" fill="${S}"/></g>
-  <g class="arm a2"><path d="M240 184 230 210 224 184" stroke="#5b3732" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" fill="none"/>${glass(218,142,-8)}<circle cx="220" cy="162" r="10" fill="${J}"/></g>
-  <path id="spark" d="M200 96V76M184 100 172 84M216 100 228 84" stroke="#fff6e6" stroke-width="5" stroke-linecap="round"/>`;
-  // mesa e pizza
-  s+=`<clipPath id="tb"><path d="M10 270H390L376 330H24Z"/></clipPath><g clip-path="url(#tb)"><path d="M0 262H400V330H0Z" fill="#fff6e6"/>${Array.from({length:42},(_,i)=>`<path d="M${(i%14)*30+(i/14|0)%2*15} ${270+(i/14|0)*20}h15v20h-15Z" fill="#c8202f"/>`).join('')}</g><path d="M6 270Q6 252 40 252H360Q394 252 394 270Z" fill="#fff6e6"/>
-  <ellipse cx="200" cy="261" rx="88" ry="17" fill="#d9b8a0"/><ellipse cx="200" cy="256" rx="80" ry="15" fill="#c97b3a"/><ellipse cx="200" cy="254" rx="69" ry="11" fill="#ffd35c"/>${[[160,253],[184,259],[205,249],[228,257],[246,252],[182,247]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="8" ry="3.4" fill="#c8202f"/>`).join('')}<path d="M168 248q8-5 12 1-8 4-12-1ZM214 254q8-5 12 1-8 4-12-1Z" fill="#2f7a4f"/>`;
+  const line=(d,c,w)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+  const hand=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="9.5" fill="${c}"/>`;
+  const head=(x,c)=>`<path d="M${x-38} 92Q${x-38} 50 ${x} 50T${x+38} 92Q${x+38} 136 ${x} 136T${x-38} 92Z" fill="${c}"/>`;
+  const neck=(x,c)=>`<path d="M${x-12} 120H${x+12}V166Q${x} 174 ${x-12} 166Z" fill="${c}"/>`;
+  const body=(x,c)=>`<path d="M${x-56} 280Q${x-60} 174 ${x-24} 160H${x+24}Q${x+60} 174 ${x+56} 280Z" fill="${c}"/>`;
+  const A='#a5663f',B='#ecb893',C='#c98a5e',D='#f2c6a6';
+  let s='';
+  // 1: cachos dourados, óculos redondos, vestido vermelho de um ombro
+  s+=[[46,62],[36,84],[30,106],[28,128],[114,62],[124,84],[128,106],[60,48],[98,48],[80,42]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="17" fill="#3a2118"/>`).join('')+[[26,148],[38,160],[24,172],[36,184],[128,128],[126,146]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="14" fill="#a8662f"/>${line(`M${x-7} ${y+2}q6-10 13-2`,'#dba055',3)}`).join('');
+  s+=body(80,A)+neck(80,'#8a5030')+`<path d="M24 280Q22 226 34 204L112 164Q138 176 136 280Z" fill="#c3202f"/><path d="M60 280Q84 226 120 170M92 280Q104 230 126 188" stroke="#93142a" stroke-width="3" fill="none"/>`+line('M64 166Q80 188 96 166','#ffd35c',2.5);
+  s+=head(80,A)+`<path d="M38 96Q32 38 80 36T122 96Q112 62 92 56 58 58 38 96Z" fill="#3a2118"/>`+line('M52 60Q60 50 72 50','#a8662f',4)+face(80,'#c4704a','#a3192c')+`<path d="M46 88H114" stroke="#d9a441" stroke-width="3"/><circle cx="62" cy="93" r="14.5" fill="#1b1220" stroke="#d9a441" stroke-width="2.5"/><circle cx="98" cy="93" r="14.5" fill="#1b1220" stroke="#d9a441" stroke-width="2.5"/>${line('M55 89l6-5M91 89l6-5','#8d7f9c',3)}`;
+  s+=line('M34 196 22 236 24 212',A,17)+slice(24,184,-12)+hand(25,204,A);
+  // 2: cabelo longo liso, blusa listrada, jaqueta vinho, celular
+  s+=`<path d="M146 92Q144 38 190 36T234 92Q238 140 246 180 248 214 226 220H156Q134 214 136 184 144 140 146 92Z" fill="#1d1218"/>`+neck(190,'#d79c78')+`<clipPath id="ls"><path d="M160 164Q190 184 220 164V280H160Z"/></clipPath>`+body(190,'#6e1b30')+`<g clip-path="url(#ls)"><path d="M150 160H230V280H150Z" fill="#fff6e6"/><path d="M150 186H230M150 200H230M150 214H230M150 228H230M150 242H230" stroke="#241a2b" stroke-width="6"/></g>`+neck(190,'#d79c78')+`<path d="M164 162 176 212 170 280H134Q130 174 164 162ZM216 162 204 212 210 280H246Q250 174 216 162Z" fill="#7d2138"/><circle cx="163" cy="236" r="4" fill="#d98a94"/><circle cx="163" cy="256" r="4" fill="#d98a94"/>`;
+  s+=head(190,B)+`<path d="M148 106Q144 38 190 36T232 106Q226 74 196 54 160 70 148 106Z" fill="#1d1218"/><path d="M148 102Q152 150 138 188 158 204 163 174L160 140ZM232 102Q228 150 242 188 222 204 217 174L220 140Z" fill="#33212b"/>`+face(190,'#f08f7e','#c23a4a');
+  // 3: cabelo preto preso de lado, batom vermelho, blazer azul-marinho, microfone
+  s+=`<path d="M278 92Q276 40 320 38T362 92Q372 130 372 166 364 190 340 178L300 150Q276 130 278 92Z" fill="#17101a"/>`+neck(320,'#a86c45')+body(320,'#232a4d')+neck(320,'#a86c45')+`<path d="M304 162Q320 178 336 162L320 214Z" fill="#fff6e6"/><path d="M302 158 288 196 300 204 320 240 340 204 352 196 338 158 320 214Z" fill="#35406e"/><circle cx="320" cy="254" r="4" fill="#d9a441"/>`;
+  s+=head(320,C)+`<path d="M280 100Q272 38 322 36T361 104Q356 76 336 60 304 62 280 100Z" fill="#17101a"/>`+face(320,'#d9785a','#b3122a')+'<circle cx="281" cy="114" r="4" fill="#ffd35c"/><circle cx="359" cy="114" r="4" fill="#ffd35c"/>';
+  // 4: cabelo castanho longo ondulado, blusa creme
+  s+=`<path d="M386 92Q384 36 430 34T474 92Q486 116 480 138 494 160 486 184 492 210 468 216H396Q374 212 378 186 368 162 380 138 378 114 386 92Z" fill="#4a2a1f"/>`+neck(430,'#dba685')+body(430,'#f7e7c8')+neck(430,'#dba685')+`<path d="M414 162 430 200 446 162" fill="#dba685" stroke="#d9b98a" stroke-width="4"/>${line('M430 204V280','#d9b98a',2.5)}<circle cx="430" cy="222" r="3" fill="#b58c55"/><circle cx="430" cy="242" r="3" fill="#b58c55"/>`;
+  s+=head(430,D)+`<path d="M388 106Q382 36 430 34T472 106Q464 72 424 54 398 74 388 106Z" fill="#4a2a1f"/><path d="M388 100Q396 130 382 150 390 172 380 194 402 204 402 176 396 160 403 142ZM472 100Q464 130 478 150 470 172 480 194 458 204 458 176 464 160 457 142Z" fill="#6b3f2b"/>`+face(430,'#f39c8c','#c94a55');
+  s+=line('M476 196 490 236 486 212','#e6d0a8',20)+slice(487,182,12)+hand(486,203,D);
+  // celular e microfone no meio
+  s+=line('M238 200 252 240 250 214','#6e1b30',22)+`<g transform="rotate(8 250 176)"><path d="M234 150Q234 144 240 144H260Q266 144 266 150V200Q266 206 260 206H240Q234 206 234 200Z" fill="#2b2530"/><path d="M238 148H254V166H238Z" fill="#4a424f"/><circle cx="243" cy="153" r="3.4" fill="#9fb3c8"/><circle cx="250" cy="157" r="3.4" fill="#9fb3c8"/><circle cx="243" cy="162" r="3.4" fill="#9fb3c8"/></g>`+hand(250,200,B)+line('M241 194h13','#d79c78',2);
+  s+=line('M276 200 278 244 284 222','#232a4d',22)+`<path d="M280 190H290V212H280Z" fill="#17101a"/><circle cx="285" cy="183" r="12" fill="#8fa3cf"/>${line('M285 174v-6M276 178l-5-4M294 178l5-4M273 186h-5M297 186h5','#8fa3cf',4)}`+hand(285,210,C);
+  // brindes
+  const arm=(n,x,h,sl,sk,a)=>`<g class="arm a${n}">${line(`M${x} 238L${h} 200`,sk,16)}${sl?line(`M${x} 238L${(x+h)/2} 219`,sl,21):''}${glass(h,176,a)}${hand(h,197,sk)}</g>`;
+  s+=arm(1,110,121,'',A,8)+arm(2,162,151,'#6e1b30',B,-8)+arm(3,348,359,'#232a4d',C,8)+arm(4,400,391,'#e6d0a8',D,-8);
+  s+=`<g id="spark">${line('M136 138V122M124 142 114 130M148 142 158 130M375 138V122M363 142 353 130M387 142 397 130','#fff6e6',4.5)}</g>`;
+  // mesa e pizzas
+  s+=`<clipPath id="tb"><path d="M8 270H502L488 330H22Z"/></clipPath><g clip-path="url(#tb)"><path d="M0 262H510V330H0Z" fill="#fff6e6"/>${Array.from({length:54},(_,i)=>`<path d="M${(i%18)*30+(i/18|0)%2*15} ${270+(i/18|0)*20}h15v20h-15Z" fill="#c8202f"/>`).join('')}</g><path d="M4 270Q4 252 40 252H470Q506 252 506 270Z" fill="#fff6e6"/>`;
+  s+=[136,374].map(o=>`<g transform="translate(${o-200} 0)"><ellipse cx="200" cy="261" rx="88" ry="16" fill="#d9b8a0"/><ellipse cx="200" cy="256" rx="80" ry="14" fill="#c97b3a"/><ellipse cx="200" cy="254" rx="69" ry="10.5" fill="#ffd35c"/>${[[160,253],[184,259],[205,249],[228,257],[246,252],[182,247]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="8" ry="3.4" fill="#c8202f"/>`).join('')}<path d="M168 248q8-5 12 1-8 4-12-1ZM214 254q8-5 12 1-8 4-12-1Z" fill="#2f7a4f"/></g>`).join('');
   $('duo').innerHTML=s;
 }
 
