@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Presente de Natal</title>
-<meta name="claude:search" content="Cartão de Natal animado em português. A pessoa toca no presente debaixo da árvore, um avião sai da caixa, cruza o oceano à noite e chega a Roma ao amanhecer, onde aparecem um vale-passagem e duas amigas brindando com Aperol e pizza. Ilustrado, com neve e musiquinha de caixinha de música.">
+<meta name="claude:search" content="Cartão de Natal animado em português. A pessoa toca no presente debaixo da árvore, um avião sai da caixa, cruza o oceano à noite e chega a Roma ao amanhecer, onde aparecem a contagem regressiva para a viagem e duas amigas brindando com Aperol e pizza. Ilustrado, com neve e musiquinha de caixinha de música.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -69,8 +69,9 @@ h1,h2{font:400 clamp(35px,6.2vw,56px)/1.05 "Berkshire Swash",Georgia,serif;margi
 #ticket .stub{background:var(--red);color:var(--paper);border-left:3px dotted var(--paper);display:grid;place-content:center;justify-items:center;text-align:center;font-weight:600;font-size:14px;line-height:1.25;gap:6px;padding:10px}
 .route{display:flex;align-items:center;gap:12px;font-weight:800;font-size:clamp(23px,5vw,32px);line-height:1.15}
 .route svg{flex:1;height:22px}
-dl{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin:8px 0 0;font-size:15px;line-height:1.3}
-dt{font-size:13px;color:#8a4a50}dd{margin:0;font-weight:600}
+#conta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px;text-align:center}
+#conta b{display:block;font-size:clamp(25px,5vw,34px);line-height:1.1;font-variant-numeric:tabular-nums;color:var(--red)}#conta span{font-size:13px;color:#8a4a50}
+#conta.fim{display:block;font-weight:800;font-size:22px;color:var(--red)}
 .tools{position:absolute;z-index:6;left:0;right:0;bottom:10px;display:flex;justify-content:space-between;padding:0 14px;pointer-events:none}
 .tools button{pointer-events:auto;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--wine);color:var(--paper);font:600 15px Figtree,sans-serif;cursor:pointer}
 [hidden]{display:none!important}
@@ -86,7 +87,7 @@ dt{font-size:13px;color:#8a4a50}dd{margin:0;font-weight:600}
     <div id="sea"></div>
     <section class="pane" id="p1">
       <svg class="ground" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22Q28-8 58 22T100 100H0Z" fill="#c9b8e0"/><path d="M0 52Q34 22 66 48T98 100H0Z" fill="#fff8f0"/></svg>
-      <div class="copy"><h1 id="oi"></h1><p>Tem um presente para você debaixo da árvore. Toque nele para abrir.</p></div>
+      <div class="copy"><h1 id="oi"></h1><p>Tem um presente para vocês debaixo da árvore. Toquem nele para abrir.</p></div>
       <svg id="tree" viewBox="0 0 400 560" aria-hidden="true"></svg>
       <button id="gift" aria-label="Abrir o presente"><svg viewBox="0 0 160 150" aria-hidden="true">
         <ellipse cx="84" cy="147" rx="82" ry="8" fill="#b9a4d3"/>
@@ -98,11 +99,11 @@ dt{font-size:13px;color:#8a4a50}dd{margin:0;font-weight:600}
     <section class="pane" id="p3" inert>
       <svg id="rome" viewBox="0 0 2400 400" role="img" aria-label="Roma ao amanhecer, com o Coliseu usando um gorro de Papai Noel"></svg>
       <div id="piazza"></div>
-      <svg id="duo" viewBox="0 0 400 330" role="img" aria-label="Shirlei e Julia brindando com Aperol e comendo pizza"></svg>
-      <div class="copy"><h2 id="roma" tabindex="-1">A passagem é por minha conta!</h2><p id="msg"></p>
+      <svg id="duo" viewBox="0 0 400 330" role="img" aria-label="Duas amigas brindando com Aperol e comendo pizza"></svg>
+      <div class="copy"><h2 id="roma" tabindex="-1">Roma, aí vamos nós!</h2><p id="msg"></p>
         <div id="ticket"><div><div class="route"><span>Casa</span><svg viewBox="0 0 100 22" preserveAspectRatio="xMidYMid meet" aria-label="para"><path d="M0 11H78" stroke="#c8202f" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><path d="M78 3L98 11 78 19 83 11Z" fill="#c8202f"/></svg><span>Roma</span></div>
-          <dl><div><dt>Passageira</dt><dd id="pax"></dd></div><div><dt>Você paga</dt><dd>Nadinha!</dd></div></dl></div>
-          <div class="stub"><svg width="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 25 14 38 15 28 24 31 37 20 30 9 37 12 24 2 15 15 14Z" fill="#ffd35c"/></svg><span>Presente de Natal</span></div></div>
+          <div id="conta" role="timer" aria-label="Contagem regressiva para a viagem"><div><b></b><span></span></div><div><b></b><span></span></div><div><b></b><span></span></div><div><b></b><span></span></div></div></div>
+          <div class="stub"><svg width="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 25 14 38 15 28 24 31 37 20 30 9 37 12 24 2 15 15 14Z" fill="#ffd35c"/></svg><span>7 de janeiro</span></div></div>
       </div>
     </section>
   </div>
@@ -125,15 +126,22 @@ dt{font-size:13px;color:#8a4a50}dd{margin:0;font-weight:600}
 {
 // ===== PERSONALIZE AQUI =====
 const CARTAO = {
-  amiga: 'Shirlei',            // nome dela
-  de: 'Julia',               // seu nome
-  voo: ['Que você ia pra Roma, você já sabia, viu?', 'E é por isso que eu percebi que não precisa de nada quando a gente tem a nossa amizade.'],
-  mensagem: 'O que você não sabia é que a passagem é o meu presente de Natal para você!'
+  para: 'meninas',
+  de: 'Julia',
+  viagem: new Date(2027, 0, 7),   // 7 de janeiro de 2027 (mês começa em 0)
+  voo: ['Este ano o Papai Noel caprichou no nosso presente...', 'Tem Aperol, tem pizza e tem a melhor companhia do mundo: a nossa!'],
+  mensagem: 'Falta pouquinho para a nossa viagem. Feliz Natal, meninas!'
 };
 // ============================
 const $=i=>document.getElementById(i), st=$('stage'), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-$('oi').textContent=`Feliz Natal, ${CARTAO.amiga||'amiga'}!`;
-$('pax').textContent=CARTAO.amiga||'Minha amiga querida';
+$('oi').textContent=`Feliz Natal, ${CARTAO.para}!`;
+const conta=()=>{
+  const d=Math.floor((CARTAO.viagem-Date.now())/1000);
+  if(d<=0){const hoje=new Date().toDateString()===CARTAO.viagem.toDateString();$('conta').textContent=hoje?'É hoje! Boa viagem!':'Já estamos na estrada!';$('conta').className='fim';return}
+  [[Math.floor(d/86400),'dia'],[Math.floor(d/3600)%24,'hora'],[Math.floor(d/60)%60,'min'],[d%60,'seg']].forEach(([n,t],i)=>{const c=$('conta').children[i];c.children[0].textContent=n;c.children[1].textContent=i<2&&n!==1?t+'s':t});
+  setTimeout(conta,1000-Date.now()%1000);
+};
+conta();
 $('voo1').textContent=CARTAO.voo[0];$('voo2').textContent=CARTAO.voo[1];
 $('msg').textContent=(calm?CARTAO.voo.join(' ')+' ':'')+CARTAO.mensagem+(CARTAO.de?` Com carinho, ${CARTAO.de}.`:'');
 
@@ -190,7 +198,7 @@ $('p2').innerHTML=[[-15,52,150],[14,57,150],[46,47,250],[80,60,180],[104,64,130]
   const slice=(x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-19-16H19L0 30Z" fill="#ffd35c"/><path d="M-20-17Q0-27 20-17" stroke="#c97b3a" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="-6" cy="-5" r="5" fill="#c8202f"/><circle cx="7" cy="-3" r="4.5" fill="#c8202f"/><circle cx="0" cy="10" r="4" fill="#c8202f"/></g>`;
   const face=(x,blush,lip)=>`<path d="M${x-21} 97q7-9 14 0M${x+7} 97q7-9 14 0" stroke="#2a1220" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M${x-22} 85q7-5 14-1M${x+8} 84q7-4 14 1" stroke="#2a1220" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="${x-25}" cy="108" r="6.5" fill="${blush}"/><circle cx="${x+25}" cy="108" r="6.5" fill="${blush}"/><path d="M${x-13} 110H${x+13}Q${x+10} 126 ${x} 126T${x-13} 110Z" fill="${lip}"/><path d="M${x-10} 110H${x+10}V114H${x-10}Z" fill="#fff"/>`;
   const S='#91583a',J='#ecb893';
-  // Shirlei
+  // cachos e cachecol xadrez
   const curls=[[78,70],[70,90],[66,112],[160,70],[168,90],[171,112],[84,56],[152,56]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="17" fill="#2b1613"/>`).join('')+[[64,132],[76,146],[60,150],[174,132],[162,146],[178,150]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="14" fill="#a8622f"/><path d="M${x-7} ${y+2}q6-10 13-2" stroke="#d08a4c" stroke-width="3" fill="none"/>`).join('');
   let s=curls+`<path d="M58 280Q58 172 94 160H142Q180 172 180 280Z" fill="#241a2b"/><path d="M106 120H130V160Q118 170 106 160Z" fill="#7a4529"/>
   <path d="M100 152H136V168H100Z" fill="#241a2b"/>
@@ -199,7 +207,7 @@ $('p2').innerHTML=[[-15,52,150],[14,57,150],[46,47,250],[80,60,180],[104,64,130]
   const scarf=(d,id)=>`<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="#b3263a"/><g clip-path="url(#${id})"><path d="M60 176H180M60 216H180M60 256H180" stroke="#2c2440" stroke-width="13"/><path d="M60 192H180M60 232H180" stroke="#fff0d8" stroke-width="6"/><path d="M60 201H180M60 241H180" stroke="#f0b23c" stroke-width="2.5"/><path d="M96 140V290M142 140V290" stroke="#fff0d8" stroke-width="4" opacity=".6"/></g>`;
   s+=scarf('M84 154Q100 148 108 162L112 280H82Z','k1')+scarf('M152 154Q136 148 128 162L124 280H154Z','k2');
   s+=`<path d="M70 184 50 226" stroke="#241a2b" stroke-width="27" stroke-linecap="round"/><path d="M48 232 42 196" stroke="${S}" stroke-width="16" stroke-linecap="round"/>${slice(40,168,-14)}<circle cx="42" cy="188" r="10" fill="${S}"/>`;
-  // Julia
+  // cabelo longo e casaco marrom
   s+=`<path d="M236 92Q234 40 282 38T328 92Q330 130 340 158 346 190 328 204 320 212 306 206H258Q240 214 232 200 222 184 230 156 238 130 236 92Z" fill="#21141b"/><path d="M270 120H294V162H270Z" fill="#d79c78"/>
   <path d="M220 280Q216 176 258 160L282 176 306 160Q346 176 342 280Z" fill="#4e2e2a"/><path d="M266 162H298L282 196Z" fill="#fff6e6"/><path d="M256 156Q238 170 248 196L282 206 316 196Q326 170 308 156L282 192Z" fill="#66403a"/><path d="M282 206V280" stroke="#35201f" stroke-width="3"/><circle cx="291" cy="226" r="5" fill="#f4e6cf"/><circle cx="291" cy="252" r="5" fill="#f4e6cf"/>
   <path d="M244 92Q244 50 282 50T320 92Q320 136 282 136T244 92Z" fill="${J}"/><path d="M240 104Q236 40 282 40T324 104Q318 74 286 54 256 70 240 104Z" fill="#21141b"/>
