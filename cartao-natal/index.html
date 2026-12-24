@@ -16,7 +16,7 @@ body{font:17px/1.5 Figtree,system-ui,sans-serif;color:var(--paper);overflow-x:cl
 #night{background:linear-gradient(#1c1240,#4b1f5c 60%,#8a3565)}
 #dawn{background:linear-gradient(#ee7a5d,#f9b277 48%,#ffe0a8 78%);opacity:0;transition:opacity 3s 8.8s}
 .go #dawn{opacity:1}
-#moon{position:absolute;right:8%;top:max(25%,170px);width:clamp(48px,9vw,92px);aspect-ratio:1;border-radius:50%;background:#ffeec4;box-shadow:inset -12px -8px 0 #f3d594;transition:transform 10s ease-in}
+#moon{position:absolute;right:8%;top:max(29%,225px);width:clamp(48px,9vw,92px);aspect-ratio:1;border-radius:50%;background:#ffeec4;box-shadow:inset -12px -8px 0 #f3d594;transition:transform 10s ease-in}
 .go #moon{transform:translateY(120vh)}
 .star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff3d0;animation:tw 3s infinite alternate}
 @keyframes tw{to{opacity:.2}}
@@ -26,10 +26,10 @@ body{font:17px/1.5 Figtree,system-ui,sans-serif;color:var(--paper);overflow-x:cl
 #sea{position:absolute;left:0;right:0;bottom:0;height:13%;background:linear-gradient(#5b4b96,#2d2a68)}
 #sea i{position:absolute;height:3px;border-radius:3px;background:#ffe6c0;opacity:.45}
 .ground{position:absolute;bottom:0;left:0;width:100%;height:24%}
-.copy{position:absolute;z-index:3;inset:clamp(26px,6%,64px) 18px auto;text-align:center;display:grid;justify-items:center;gap:10px}
+.copy{position:absolute;z-index:3;inset:clamp(94px,13%,116px) 18px auto;text-align:center;display:grid;justify-items:center;gap:10px}
 h1,h2{font:400 clamp(35px,6.2vw,56px)/1.05 "Berkshire Swash",Georgia,serif;margin:0;text-wrap:balance}
 .copy p{margin:0;max-width:35em;text-wrap:balance}
-.voo{position:absolute;z-index:3;inset:clamp(40px,8%,80px) 20px auto;margin:0 auto;max-width:21em;text-align:center;font:400 clamp(25px,3.6vw,36px)/1.2 "Berkshire Swash",Georgia,serif;text-wrap:balance;opacity:0;pointer-events:none}
+.voo{position:absolute;z-index:3;inset:clamp(94px,13%,116px) 20px auto;margin:0 auto;max-width:21em;text-align:center;font:400 clamp(25px,3.6vw,36px)/1.2 "Berkshire Swash",Georgia,serif;text-wrap:balance;opacity:0;pointer-events:none}
 .go .voo{animation:fala 3.5s 1.3s both}.go .voo+.voo{animation:fala 5s 4.9s both}
 @keyframes fala{0%{opacity:0;transform:translateY(16px)}14%,88%{opacity:1;transform:none}100%{opacity:0}}
 #p1 .copy{transition:opacity .6s}.go #p1 .copy{opacity:0}
